@@ -63,11 +63,15 @@ for capability checks and setup boundaries.
 
 ## Baseline and verification
 
-The documentation baseline is **Godot 4.7.2 stable** and **Blender 5.2.3 LTS**,
+The original documentation baseline is **Godot 4.7.2 stable** and **Blender 5.2.3 LTS**,
 checked on 2026-10-23. It is a source baseline, not a measured compatibility
 guarantee. The skill uses the target project's versions and checks official
 sources for version-sensitive behavior. Exact revisions are in
 [source provenance](docs/source-provenance.md).
+
+The [4.8 migration notes](skills/godot-best-practice/references/version-and-sources.md#godot-47-to-48)
+cover script classes, node callbacks, input and extensions. The [December 2026 checks](skills/godot-best-practice/references/validation.md#observed-editor-results)
+compare GDScript diagnostics and GLB reimport on Godot 4.7.2 and 4.8.
 
 The [October 2026 engine checks](evals/validation-2026-10-23.md) cover a real
 Godot 4.7.2 import, script parsing, and a bounded headless scene run. The
