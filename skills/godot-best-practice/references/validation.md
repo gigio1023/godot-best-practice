@@ -15,7 +15,7 @@ godot --version
 godot --help
 ```
 
-Use the project's intended engine version. The maintained reference is Godot 4.7.2; a different project version needs its matching binary and documentation. Capture the full version string instead of treating the reference version as proof of the installed engine.
+Use the project's intended engine version. Match the binary and documentation to the project. Capture the full version string instead of treating the reference version as proof of the installed engine.
 
 Confirm each option in the selected binary's help output. Godot can silently ignore unsupported arguments, so exit status alone does not establish that a requested check ran. `--script` and `--check-only` need an editor or a build with path overrides enabled. Import, solution build, and export commands require an editor. C# additionally needs the .NET editor and the project's compatible SDK.
 
@@ -62,6 +62,19 @@ The helper checks CLI option availability, rejects incomplete file discovery, an
 | Any version/help failure | Original nonzero exit preserved; diagnostics identify the preflight stage |
 
 An empty GDScript scan is valid for a C# project but supplies no C# build evidence. A passing scan also supplies no runtime or visual evidence.
+
+### Observed editor results
+
+On 2026-12-12 the checker produced the same results with the official macOS editors `4.7.2.stable.official.ed1daf0bf` and `4.8.stable.official.6b1d9928d`. Each case used a minimal project.
+
+| Input | Observed diagnostic | Checker exit |
+| --- | --- | --- |
+| One script containing `extends Node` | `Checked: 1`, `Failed: 0` | 0 |
+| Append `func broken(` on line 2 | `Parse Error` on line 2 despite engine exit 0 | 1 |
+| Valid script with `application/run/disable_stderr=true` in `override.cfg` | `parser diagnostics unavailable` | 2 |
+| No scripts | `SKIP` before launching the engine | 0 |
+
+Both editors also imported a Blender 5.2.2 GLB and loaded a hand-authored wrapper scene containing the imported scene and a sibling node. After replacing the GLB and rerunning `--import`, the mesh width changed from 1 to 2 in the running scene. The sibling's local X position stayed at 7 and the wrapper file was byte-identical. This checks reimport and scene composition only. Visuals, C# and exports require separate checks.
 
 ## C# build
 

@@ -12,20 +12,20 @@ Use the target's repository conventions and matching official docs first, the ma
 
 Search for the relevant guide, class, and implementation rather than loading whole trees. An existing official checkout can speed this up: inspect its status and exact commit before using it. Honor configured `GODOT_SOURCE` and `GODOT_DOCS` paths. Do not fetch, switch, or clean a user's checkout merely to read sources; use a pinned web source when its ref does not match.
 
-## Verified baseline
+## Version references
 
-Checked on **2026-10-23** against the [official download](https://godotengine.org/download/macos/), [archive](https://godotengine.org/download/archive/), and [GitHub latest-release API](https://api.github.com/repos/godotengine/godot/releases/latest):
+Check the [official archive](https://godotengine.org/download/archive/) for current releases. The [4.7.2](https://github.com/godotengine/godot/releases/tag/4.7.2-stable) and [4.8](https://github.com/godotengine/godot-builds/releases/tag/4.8-stable) editor runs cover [specific validation cases](validation.md#observed-editor-results). Use the project's exact binary for other builds.
 
-| Source | Verified value |
-| --- | --- |
-| Latest stable | [Godot 4.7.2](https://github.com/godotengine/godot/releases/tag/4.7.2-stable), released 2026-08-18 |
-| Engine tag | `4.7.2-stable` at `ed1daf0bf001b61586d9930840f2f1394092c079` |
-| Matching docs | [`4.7`](https://github.com/godotengine/godot-docs/tree/9adca4c1c72917bfe1b7be3108abed5ce26696a6) at `9adca4c1c72917bfe1b7be3108abed5ce26696a6` |
-| Latest prerelease | [4.8-beta1](https://github.com/godotengine/godot-builds/releases/tag/4.8-beta1), published 2026-10-15 |
+### Godot 4.7 to 4.8
 
-This snapshot does not establish what is latest on a later date. Recheck official releases when the task asks for current versions. The repository's `docs/source-provenance.md` records maintenance evidence and historical baselines; it is not needed at runtime.
+Use the [4.8 migration guide](https://docs.godotengine.org/en/4.8/tutorials/migrating/upgrading_to_godot_4.8.html) to identify affected code before importing.
 
-### Relevant migration changes
+- Check script class discovery. `ClassDB.can_instantiate()` no longer considers global script classes. Look up registered scripts with `ProjectSettings.get_global_class_list()`.
+- Move `Node3D._enter_world()` and `_exit_world()` logic to `_notification()` with `NOTIFICATION_ENTER_WORLD` and `NOTIFICATION_EXIT_WORLD`. Exercise both transitions.
+- Check custom fullscreen handlers against the new built-in `ui_toggle_fullscreen` action. Keep one handler per shortcut and confirm one toggle per keypress.
+- If a GDExtension fails to register an inherited member name, check whether the base class supports a virtual override. Otherwise rename the member and update callers.
+
+### Earlier migration changes
 
 Read the full guide for the project's source and target versions. These changes commonly affect existing assumptions:
 
